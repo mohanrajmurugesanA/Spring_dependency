@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+						http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+	<!-- bean definitions here -->
+
+	 <bean id="car1" class="Com.Qspider.Spring_dependency.dto.CarDto">
+		<property name="id" value="001"></property>
+		<property name="name" value="RR"></property>
+		<property name="model" value="df340000"></property>
+		<property name="engin" ref="eng"></property>
+	</bean>
+ 
+      <bean id="eng" class="Com.Qspider.Spring_dependency.dto.EngineDto">
+      <property name="Eid" value="01"></property>
+      <property name="Etype" value="fule"></property>
+      
+      </bean>
+
+	<bean id="hosptial1" class="Com.Qspider.Spring_dependency.dto.HosptialDto">
+		<property name="id" value="01"></property>
+		<property name="name" value="Applo"></property>
+		<property name="adders" value="Chennai"></property>
+		<!--<property name="doctor" ref="doctor1"></property>-->
+		<constructor-arg name="doctors">
+			<list>
+
+				<ref bean="doctor1" />
+				<ref bean="doctor2" />
+
+			</list>
+
+		</constructor-arg>
+
+	</bean>
+
+	<bean id="doctor1" class="Com.Qspider.Spring_dependency.dto.DoctorDto">
+		<property name="Did" value="101"></property>
+		<property name="Dname" value="Mohanraj"></property>
+		<property name="Dcontact" value="6369398720"></property>
+
+		<property name="list1">
+			<list>
+				<value>MBSS</value>
+				<value>2025</value>
+				<value>hello</value>
+			</list>
+
+		</property>
+
+
+	</bean>
+	<bean id="doctor2" class="Com.Qspider.Spring_dependency.dto.DoctorDto" primary="true">
+		<property name="Did" value="102"></property>
+		<property name="Dname" value="Shiva"></property>
+		<property name="Dcontact" value="1234567820"></property>
+
+		<property name="list1">
+			<list>
+				<value>MBSS</value>
+				<value>2025</value>
+				<value>hello</value>
+			</list>
+
+		</property>
+	</bean>
+
+</beans>
