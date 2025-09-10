@@ -6,18 +6,18 @@
 						http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
 	<!-- bean definitions here -->
 
-	 <bean id="car1" class="Com.Qspider.Spring_dependency.dto.CarDto">
+	<bean id="car1" class="Com.Qspider.Spring_dependency.dto.CarDto">
 		<property name="id" value="001"></property>
 		<property name="name" value="RR"></property>
 		<property name="model" value="df340000"></property>
 		<property name="engin" ref="eng"></property>
 	</bean>
- 
-      <bean id="eng" class="Com.Qspider.Spring_dependency.dto.EngineDto">
-      <property name="Eid" value="01"></property>
-      <property name="Etype" value="fule"></property>
-      
-      </bean>
+
+	<bean id="eng" class="Com.Qspider.Spring_dependency.dto.EngineDto">
+		<property name="Eid" value="01"></property>
+		<property name="Etype" value="fule"></property>
+
+	</bean>
 
 	<bean id="hosptial1" class="Com.Qspider.Spring_dependency.dto.HosptialDto">
 		<property name="id" value="01"></property>
@@ -52,7 +52,8 @@
 
 
 	</bean>
-	<bean id="doctor2" class="Com.Qspider.Spring_dependency.dto.DoctorDto" primary="true">
+	<bean id="doctor2" class="Com.Qspider.Spring_dependency.dto.DoctorDto"
+		primary="true">
 		<property name="Did" value="102"></property>
 		<property name="Dname" value="Shiva"></property>
 		<property name="Dcontact" value="1234567820"></property>
@@ -66,5 +67,33 @@
 
 		</property>
 	</bean>
+
+
+	<bean id="store1" class="Com.Qspider.Spring_dependency.dto.StoreDto" autowire="constructor">
+		<property name="id" value="1"></property>
+		<property name="Branchid" value="08"></property>
+		<property name="StoreName" value=" Edipayam"></property>
+		<property name="adders" value="chennai"></property>
+
+
+	</bean>
+
+
+	<bean id="product" class="Com.Qspider.Spring_dependency.dto.ProductDto">
+		<property name="pid" value="10001"></property>
+		<property name="pname" value="Cookies"></property>
+		<property name="startdate" value="01-08-25"></property>
+		<property name="expdate" value="01-09-25"></property>
+
+	</bean>
+
+	<bean id="product1" class="Com.Qspider.Spring_dependency.dto.ProductDto" >
+		<property name="pid" value="001"></property>
+		<property name="pname" value="Apple"></property>
+		<property name="startdate" value="01-05-25"></property>
+		<property name="expdate" value="01-09-25"></property>
+
+	</bean>
+
 
 </beans>

@@ -9,6 +9,7 @@ import Com.Qspider.Spring_dependency.dto.CarDto;
 import Com.Qspider.Spring_dependency.dto.DoctorDto;
 import Com.Qspider.Spring_dependency.dto.EngineDto;
 import Com.Qspider.Spring_dependency.dto.HosptialDto;
+import Com.Qspider.Spring_dependency.dto.StoreDto;
 
 /**
  * Hello world!
@@ -24,7 +25,10 @@ public class App {
         
         System.out.println(cont.getBean("hosptial1",HosptialDto.class));
         System.out.println(cont.getBean("doctor1",DoctorDto.class));
-        System.out.println(cont.getBean("doctor2",DoctorDto.class));
+        System.out.println(cont.getBean("doctor2",DoctorDto.class)+" \n");
+        
+        
+       System.out.println(cont.getBean("store1", StoreDto.class));
         
       
     }
